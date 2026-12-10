@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A Drop in the Ocean: The Game</title>
+  <meta name="description" content="Manage the world's first underwater data center for 24 months. A game based on Microsoft's Project Natick.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="game" id="game">
+  <header class="topbar">
+    <div class="brand">A DROP IN THE OCEAN</div>
+    <button id="mute" class="icon-btn" type="button" aria-label="Turn sound off" title="Sound on/off">🔊</button>
+  </header>
+
+  <section id="hud" class="hud" aria-label="Your stats" hidden></section>
+
+  <div class="scene-wrap" id="sceneWrap">
+    <svg id="scene" viewBox="0 0 800 340" data-scene="idle" role="img" aria-label="Cartoon scene of an underwater data center pod on the seafloor, with fish, bubbles and seaweed">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6fd0ff"/><stop offset="1" stop-color="#dff6ff"/></linearGradient>
+        <linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#27b4da"/><stop offset=".5" stop-color="#0e6a9c"/><stop offset="1" stop-color="#062c4b"/></linearGradient>
+        <linearGradient id="steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3f7fa"/><stop offset=".45" stop-color="#b3c0cb"/><stop offset="1" stop-color="#6e7d8b"/></linearGradient>
+        <linearGradient id="sand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0d392"/><stop offset="1" stop-color="#b98d4e"/></linearGradient>
+      </defs>
+
+      <!-- sky and sun -->
+      <rect width="800" height="340" fill="url(#sky)"/>
+      <g id="sun">
+        <g stroke="#ffd23f" stroke-width="4" stroke-linecap="round"><line x1="700" y1="0" x2="700" y2="6"/><line x1="668" y1="36" x2="662" y2="36"/><line x1="732" y1="36" x2="738" y2="36"/><line x1="677" y1="13" x2="673" y2="9"/><line x1="723" y1="13" x2="727" y2="9"/></g>
+        <circle id="sunDisc" cx="700" cy="36" r="24" fill="#ffd23f"/>
+        <rect x="686" y="29" width="12" height="9" rx="3" fill="#1b2b3a"/>
+        <rect x="702" y="29" width="12" height="9" rx="3" fill="#1b2b3a"/>
+        <path d="M692 46 q8 7 16 0" stroke="#7a4b00" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      </g>
+
+      <!-- research boat at the surface -->
+      <g transform="translate(110 60)"><g class="bob">
+        <path d="M-42 0 L42 0 L28 18 L-28 18Z" fill="#e8553d" stroke="#8f2a1a" stroke-width="3" stroke-linejoin="round"/>
+        <rect x="-14" y="-20" width="28" height="20" rx="3" fill="#fff" stroke="#0b2a45" stroke-width="3"/>
+        <circle cx="0" cy="-10" r="5" fill="#6fd0ff" stroke="#0b2a45" stroke-width="2"/>
+        <line x1="24" y1="0" x2="24" y2="-26" stroke="#0b2a45" stroke-width="3"/>
+        <polygon points="24,-26 40,-20 24,-14" fill="#ffd23f" stroke="#0b2a45" stroke-width="2"/>
+      </g></g>
+
+      <!-- water -->
+      <rect y="72" width="800" height="268" fill="url(#water)"/>
+      <g class="rays" fill="#fff">
+        <polygon points="120,72 190,72 330,340 150,340" opacity=".08"/>
+        <polygon points="300,72 350,72 520,340 380,340" opacity=".07"/>
+        <polygon points="560,72 620,72 760,340 640,340" opacity=".08"/>
+      </g>
+      <g class="waves"><path d="M-100 72 q25 -10 50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 L900 88 L-100 88Z" fill="#27b4da"/></g>
+
+      <!-- seafloor -->
+      <path d="M0 300 Q100 283 200 300 T400 301 T600 306 T800 294 L800 340 L0 340Z" fill="url(#sand)"/>
+      <g fill="#7b8a91" stroke="#4d5b62" stroke-width="3"><ellipse cx="170" cy="316" rx="26" ry="13"/><ellipse cx="610" cy="322" rx="34" ry="14"/><ellipse cx="760" cy="318" rx="22" ry="11"/></g>
+      <g class="weeds" fill="none" stroke="#2ecc71" stroke-width="9" stroke-linecap="round">
+        <path class="weed" style="--d:0s" d="M60 312 q-16 -30 0 -55 q16 -25 0 -50"/>
+        <path class="weed" style="--d:.6s" d="M92 312 q-14 -24 0 -44 q14 -20 0 -40" stroke="#27ae60"/>
+        <path class="weed" style="--d:.3s" d="M705 312 q-16 -30 0 -55 q16 -25 0 -50"/>
+        <path class="weed" style="--d:.9s" d="M742 312 q-14 -24 0 -44 q14 -20 0 -40" stroke="#27ae60"/>
+      </g>
+      <g stroke="#ff7eb6" stroke-width="7" stroke-linecap="round" fill="none"><path d="M140 312 v-24 M140 300 l-12 -14 M140 300 l12 -14"/><path d="M650 318 v-20 M650 308 l-10 -12 M650 308 l10 -12"/></g>
+
+      <!-- power cable -->
+      <path d="M568 262 Q662 262 700 292 T800 300" stroke="#26323b" stroke-width="6" fill="none" stroke-linecap="round"/>
+
+      <!-- the pod -->
+      <g transform="translate(230 218)">
+        <polygon points="40,84 300,84 322,104 18,104" fill="#55626c" stroke="#33404a" stroke-width="3" stroke-linejoin="round"/>
+        <rect x="0" y="0" width="340" height="84" rx="42" fill="url(#steel)" stroke="#54626e" stroke-width="4"/>
+        <g stroke="#8794a0" stroke-width="3"><line x1="62" y1="6" x2="62" y2="78"/><line x1="118" y1="4" x2="118" y2="80"/><line x1="174" y1="4" x2="174" y2="80"/><line x1="230" y1="4" x2="230" y2="80"/><line x1="286" y1="6" x2="286" y2="78"/></g>
+        <text x="170" y="26" text-anchor="middle" font-family="Fredoka, Trebuchet MS, sans-serif" font-weight="700" font-size="15" fill="#4a5966" letter-spacing="3">NATICK</text>
+        <g id="lights">
+          <circle class="light l1" cx="38" cy="52" r="11"/>
+          <circle class="light l2" cx="76" cy="52" r="11"/>
+          <circle class="light l3" cx="114" cy="52" r="11"/>
+          <circle class="light l4" cx="152" cy="52" r="11"/>
+          <circle class="light l5" cx="190" cy="52" r="11"/>
+          <circle class="light l6" cx="228" cy="52" r="11"/>
+          <circle class="light l7" cx="266" cy="52" r="11"/>
+          <circle class="light l8" cx="304" cy="52" r="11"/>
+        </g>
+      </g>
+
+      <!-- sea life and bubbles -->
+      <g transform="translate(0 140)"><g class="fish f1"><ellipse cx="0" cy="0" rx="18" ry="10" fill="#ff9f43" stroke="#b9650f" stroke-width="2"/><polygon points="-16,0 -31,-10 -31,10" fill="#ff9f43" stroke="#b9650f" stroke-width="2" stroke-linejoin="round"/><circle cx="9" cy="-3" r="3" fill="#fff"/><circle cx="10" cy="-3" r="1.4" fill="#111"/></g></g>
+      <g transform="translate(0 208)"><g class="fish f2"><g transform="scale(-1 1)"><ellipse cx="0" cy="0" rx="22" ry="12" fill="#7bd3ff" stroke="#2a7fb0" stroke-width="2"/><polygon points="-20,0 -37,-12 -37,12" fill="#7bd3ff" stroke="#2a7fb0" stroke-width="2" stroke-linejoin="round"/><circle cx="11" cy="-3" r="3.4" fill="#fff"/><circle cx="12" cy="-3" r="1.6" fill="#111"/></g></g></g>
+      <g transform="translate(0 112)"><g class="fish f3"><ellipse cx="0" cy="0" rx="12" ry="7" fill="#c792ff" stroke="#7a47b8" stroke-width="2"/><polygon points="-11,0 -21,-7 -21,7" fill="#c792ff" stroke="#7a47b8" stroke-width="2" stroke-linejoin="round"/><circle cx="6" cy="-2" r="2.2" fill="#fff"/><circle cx="6.5" cy="-2" r="1" fill="#111"/></g></g>
+      <g fill="#fff" fill-opacity=".25" stroke="#fff" stroke-width="2">
+        <circle class="bubble" style="--d:0s;--x:0" cx="262" cy="228" r="6"/>
+        <circle class="bubble" style="--d:1.3s" cx="340" cy="226" r="4"/>
+        <circle class="bubble" style="--d:2.1s" cx="478" cy="228" r="7"/>
+        <circle class="bubble" style="--d:.7s" cx="62" cy="262" r="5"/>
+        <circle class="bubble" style="--d:1.8s" cx="706" cy="264" r="6"/>
+        <circle class="bubble" style="--d:2.6s" cx="552" cy="222" r="4"/>
+      </g>
+
+      <!-- event overlays: only the one matching data-scene is shown -->
+      <g class="ov" id="ov-barnacles">
+        <g fill="#dfe6ea" stroke="#78909c" stroke-width="2" stroke-linejoin="round"><polygon points="262,222 271,222 266,210"/><polygon points="300,221 310,221 305,209"/><polygon points="356,220 366,220 361,208"/><polygon points="430,220 440,220 435,209"/><polygon points="500,222 510,222 505,211"/><polygon points="542,226 552,226 547,214"/></g>
+        <g stroke="#ff7eb6" stroke-width="4" stroke-linecap="round" fill="none"><path d="M330 220 v-14 M337 220 v-19 M344 220 v-14"/><path d="M468 220 v-14 M475 220 v-19 M482 220 v-14"/></g>
+      </g>
+      <g class="ov" id="ov-storm">
+        <rect y="72" width="800" height="268" fill="#00172e" opacity=".28"/>
+        <g fill="#44505c"><ellipse cx="380" cy="28" rx="62" ry="20"/><ellipse cx="436" cy="22" rx="56" ry="22" fill="#56636f"/><ellipse cx="486" cy="30" rx="50" ry="18"/></g>
+        <polygon class="bolt" points="442,44 426,74 440,74 430,100 460,64 446,64 454,44" fill="#ffe14d" stroke="#b58900" stroke-width="2" stroke-linejoin="round"/>
+        <g class="rain" stroke="#bfe9ff" stroke-width="3" stroke-linecap="round"><line x1="370" y1="48" x2="364" y2="62"/><line x1="395" y1="50" x2="389" y2="64"/><line x1="420" y1="52" x2="414" y2="66"/><line x1="470" y1="52" x2="464" y2="66"/><line x1="495" y1="50" x2="489" y2="64"/><line x1="520" y1="46" x2="514" y2="60"/></g>
+      </g>
+      <g class="ov" id="ov-dead">
+        <text x="408" y="196" font-size="44" text-anchor="middle" class="bob">💀</text>
+      </g>
+      <g class="ov" id="ov-customer">
+        <text x="650" y="150" font-size="56" text-anchor="middle">🏢</text>
+        <path class="dash" d="M618 162 Q548 190 520 212" stroke="#ffd23f" stroke-width="5" stroke-dasharray="9 9" fill="none" stroke-linecap="round"/>
+        <text x="590" y="120" font-size="38" text-anchor="middle" class="bob2">💰</text>
+      </g>
+      <g class="ov" id="ov-heat">
+        <rect y="72" width="800" height="268" fill="#ff6a3d" opacity=".2"/>
+        <text x="150" y="176" font-size="60" text-anchor="middle" class="bob">🌡️</text>
+        <g class="shimmer" stroke="#ffd0a0" stroke-width="4" fill="none" stroke-linecap="round" opacity=".7"><path d="M70 262 q15 -14 30 0 t30 0 t30 0"/><path d="M560 120 q15 -14 30 0 t30 0 t30 0"/><path d="M300 150 q15 -14 30 0 t30 0 t30 0"/></g>
+      </g>
+      <g class="ov" id="ov-science">
+        <text x="420" y="150" font-size="56" text-anchor="middle" class="bob">🧬</text>
+        <text x="505" y="190" font-size="42" text-anchor="middle" class="bob2">🔬</text>
+        <text x="338" y="190" font-size="38" text-anchor="middle" class="bob2">💊</text>
+      </g>
+      <g class="ov" id="ov-crab">
+        <g transform="translate(404 212)"><g class="wiggle">
+          <g stroke="#c63d2a" stroke-width="4" stroke-linecap="round" fill="none"><path d="M-14 4 l-15 9 M-12 9 l-15 13 M14 4 l15 9 M12 9 l15 13"/></g>
+          <ellipse cx="0" cy="0" rx="23" ry="15" fill="#f0553f" stroke="#c63d2a" stroke-width="3"/>
+          <circle cx="-31" cy="-13" r="8" fill="#f0553f" stroke="#c63d2a" stroke-width="3"/><circle cx="31" cy="-13" r="8" fill="#f0553f" stroke="#c63d2a" stroke-width="3"/>
+          <path d="M-16 -8 L-25 -11 M16 -8 L25 -11" stroke="#c63d2a" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="-7" cy="-18" r="5.5" fill="#fff" stroke="#c63d2a" stroke-width="2"/><circle cx="7" cy="-18" r="5.5" fill="#fff" stroke="#c63d2a" stroke-width="2"/>
+          <circle cx="-7" cy="-18" r="2.4" fill="#111"/><circle cx="7" cy="-18" r="2.4" fill="#111"/>
+          <path d="M-7 5 q7 6 14 0" stroke="#7a1f12" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        </g></g>
+      </g>
+      <g class="ov" id="ov-boss">
+        <g class="bob">
+          <polygon points="470,150 492,150 478,176" fill="#fff" stroke="#0b2a45" stroke-width="3" stroke-linejoin="round"/>
+          <rect x="420" y="96" width="210" height="58" rx="18" fill="#fff" stroke="#0b2a45" stroke-width="3"/>
+          <rect x="466" y="148" width="30" height="8" fill="#fff"/>
+          <text x="525" y="134" font-size="22" text-anchor="middle" font-family="Fredoka, Trebuchet MS, sans-serif" font-weight="700" fill="#0b2a45">👔 Status report?</text>
+        </g>
+      </g>
+      <g class="ov" id="ov-budget">
+        <text x="420" y="150" font-size="56" text-anchor="middle" class="bob">🧾</text>
+        <text x="505" y="190" font-size="42" text-anchor="middle" class="bob2">💸</text>
+        <text x="338" y="190" font-size="40" text-anchor="middle" class="bob2">📉</text>
+      </g>
+      <g class="ov" id="ov-boat">
+        <g transform="translate(570 58)"><g class="drift">
+          <path d="M-46 0 L46 0 L32 20 L-32 20Z" fill="#6b7b8c" stroke="#33404a" stroke-width="3" stroke-linejoin="round"/>
+          <rect x="-16" y="-22" width="30" height="22" rx="3" fill="#fff" stroke="#0b2a45" stroke-width="3"/>
+          <rect x="-30" y="-14" width="6" height="14" fill="#e8553d"/>
+          <line x1="40" y1="0" x2="40" y2="-30" stroke="#0b2a45" stroke-width="3"/>
+        </g></g>
+        <path d="M600 82 L646 256" stroke="#fff" stroke-width="3" opacity=".85" fill="none"/>
+        <polygon class="dash" points="646,256 614,300 678,300" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="6 5" stroke-linejoin="round"/>
+      </g>
+      <g class="ov" id="ov-press">
+        <text x="200" y="152" font-size="56" text-anchor="middle" class="bob">📰</text>
+        <text x="290" y="194" font-size="42" text-anchor="middle" class="bob2">🎤</text>
+        <text x="620" y="164" font-size="48" text-anchor="middle" class="flash">📸</text>
+      </g>
+      <g class="ov" id="ov-power">
+        <polygon class="bolt" points="640,248 626,280 640,280 632,308 662,270 648,270 656,248" fill="#ffe14d" stroke="#b58900" stroke-width="2" stroke-linejoin="round"/>
+      </g>
+      <g class="ov" id="ov-turbine">
+        <rect x="654" y="198" width="12" height="108" rx="4" fill="#cfd8dc" stroke="#78909c" stroke-width="3"/>
+        <g transform="translate(660 198)"><g class="spin">
+          <ellipse cx="0" cy="-32" rx="9" ry="32" fill="#eaf2f5" stroke="#78909c" stroke-width="3"/>
+          <ellipse cx="0" cy="-32" rx="9" ry="32" fill="#eaf2f5" stroke="#78909c" stroke-width="3" transform="rotate(120)"/>
+          <ellipse cx="0" cy="-32" rx="9" ry="32" fill="#eaf2f5" stroke="#78909c" stroke-width="3" transform="rotate(240)"/>
+          <circle r="9" fill="#ff7a66" stroke="#8f2a1a" stroke-width="3"/>
+        </g></g>
+      </g>
+      <g class="ov" id="ov-plume">
+        <g class="flash"><ellipse cx="408" cy="205" rx="230" ry="95" fill="#ff8a3d" opacity=".22"/>
+        <ellipse cx="408" cy="205" rx="140" ry="58" fill="#ffb347" opacity=".25"/></g>
+        <g class="shimmer" stroke="#ffd0a0" stroke-width="4" fill="none" stroke-linecap="round" opacity=".8"><path d="M330 180 q15 -14 30 0 t30 0"/><path d="M420 160 q15 -14 30 0 t30 0"/><path d="M370 140 q15 -14 30 0 t30 0"/></g>
+        <text x="620" y="170" font-size="54" text-anchor="middle" class="bob">🌡️</text>
+        <text x="170" y="170" font-size="40" text-anchor="middle" class="bob2">🔬</text>
+      </g>
+      <g class="ov" id="ov-fish">
+        <text x="300" y="190" font-size="36" text-anchor="middle" class="bob">🐟</text>
+        <text x="360" y="150" font-size="34" text-anchor="middle" class="bob2">🐠</text>
+        <text x="470" y="160" font-size="38" text-anchor="middle" class="bob">🐡</text>
+        <text x="520" y="196" font-size="32" text-anchor="middle" class="bob2">🐟</text>
+        <text x="408" y="128" font-size="34" text-anchor="middle" class="bob">🪸</text>
+        <text x="250" y="236" font-size="30" text-anchor="middle" class="wiggle">🦀</text>
+      </g>
+      <g class="ov" id="ov-whale">
+        <g transform="translate(250 120)"><g class="drift"><text font-size="110" text-anchor="middle">🐋</text></g></g>
+        <g fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".7" class="flash"><path d="M470 100 q14 20 0 40"/><path d="M492 90 q22 30 0 60"/><path d="M514 80 q30 40 0 80"/></g>
+        <text x="560" y="96" font-size="34" class="bob2">🎵</text>
+      </g>
+      <g class="ov" id="ov-fishers">
+        <g transform="translate(560 56)"><g class="drift"><text font-size="64" text-anchor="middle">⛵</text></g></g>
+        <text x="500" y="150" font-size="44" text-anchor="middle" class="bob">🎣</text>
+        <text x="190" y="170" font-size="48" text-anchor="middle" class="bob2">👥</text>
+        <text x="190" y="120" font-size="30" text-anchor="middle" class="bob">💬</text>
+      </g>
+      <g class="ov" id="ov-access">
+        <text x="650" y="140" font-size="64" text-anchor="middle" class="bob">🌍</text>
+        <text x="170" y="140" font-size="52" text-anchor="middle" class="bob2">🏫</text>
+        <path class="dash" d="M200 160 Q300 200 380 210" stroke="#ffd23f" stroke-width="5" stroke-dasharray="9 9" fill="none" stroke-linecap="round"/>
+        <path class="dash" d="M620 160 Q520 190 440 208" stroke="#3fd0e0" stroke-width="5" stroke-dasharray="9 9" fill="none" stroke-linecap="round"/>
+        <text x="408" y="150" font-size="38" text-anchor="middle" class="bob">📶</text>
+      </g>
+      <g class="ov" id="ov-quiet">
+        <text x="410" y="192" font-size="46" text-anchor="middle" class="bob">😴</text>
+        <text x="470" y="160" font-size="34" text-anchor="middle" class="bob2">💤</text>
+      </g>
+    </svg>
+    <div id="fx" class="fx" aria-hidden="true"></div>
+  </div>
+
+  <section id="dialog" class="dialog" aria-live="polite">
+    <div id="dlgIcon" class="dlg-icon" aria-hidden="true">🌊</div>
+    <div class="dlg-body">
+      <p id="dlgKicker" class="kicker"></p>
+      <h2 id="dlgTitle"></h2>
+      <p id="dlgText" class="dlg-text"></p>
+      <div id="chips" class="chips"></div>
+    </div>
+  </section>
+  <section id="buttons" class="buttons"></section>
+  <div id="twistHost"></div>
+  <p class="footer">Based on Microsoft's Project Natick. Tap a choice or press 1 or 2.</p>
+</main>
+<script src="game.js"></script>
+</body>
+</html>
